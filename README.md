@@ -1,26 +1,36 @@
 <div align="center">
 
-# Sisyphus Academica — The Research Paper Writing Army
+# Sisyphus Academica — Research workflows with review built in
 
-**20+ specialized agents. 6 novelty engines. 10 adversarial reviewers. Zero hallucinated citations. Zero AI-isms.**
+**20+ specialized agents · 6 novelty engines · 10 reviewer personas**
 
-⭐ **If you write research papers, star this repo — it will save you weeks of work.**
+**Explore literature and hypotheses, check citations and statistics, and review drafts.**
 
 [![CI](https://github.com/argahv/sisyphus-academica/actions/workflows/ci.yml/badge.svg)](https://github.com/argahv/sisyphus-academica/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![GitHub Stars](https://img.shields.io/github/stars/argahv/sisyphus-academica?style=social)](https://github.com/argahv/sisyphus-academica)
-[![Star History](https://api.star-history.com/svg?repos=argahv/sisyphus-academica&type=Date)](https://star-history.com/#argahv/sisyphus-academica)
+[Star history](https://star-history.com/#argahv/sisyphus-academica)
 
 </div>
 
-Not a writing assistant. Not a chatbot with a LaTeX plugin. A **self-coordinating swarm** of 20+ specialized agents that produces publication-ready research papers with **genuine novelty, zero hallucinated citations, and no detectable AI-written patterns.**
+Sisyphus Academica combines literature scouting, hypothesis-generation prompts, citation and statistics checks, and reviewer personas into a research workflow. The standalone Python CLI includes an offline demo.
+
+**For research assistance, not autonomous publication:** checks can flag issues, but they do not establish that claims are supported, results are correct, or ideas are novel. Researchers should inspect sources, methods, outputs, and venue policies.
+
+Start with the [offline CLI demo](#try-the-offline-cli-demo), or inspect the [SIREN example and its documented limitations](examples/siren-paper/README.md#consistency-with-the-current-pipeline). The example predates the current gates and fails several of them.
+
+## Try the offline CLI demo
+
+Requires Python 3.10+. After cloning and installing, the demo runs without API keys or an agent platform.
 
 ```bash
 git clone https://github.com/argahv/sisyphus-academica.git && cd sisyphus-academica
-bash install.sh
-# Select "research-director" → "write a paper about [topic]"
+pip install -e .
+sisyphus demo
 ```
+
+For the full agent pipeline, see [Quick Start](#quick-start).
 
 ---
 
@@ -124,18 +134,11 @@ bash install.sh --yes
 
 ---
 
-## The Numbers (Not Claims)
+## What it does
 
-| Metric | GPT-4 / NotebookLM | Sisyphus Academica |
-|---|---|---|
-| Papers surveyed per run | 10-50 | **500+** (5 parallel scouts) |
-| Citation hallucination rate | ~30-40% | **0%** (verified against 2+ APIs) |
-| Novelty generation | None ("what's the gap?") | **6 engines × 50+ hypotheses** |
-| Adversarial review | None | **10 distinct personas** |
-| AI-text detection | Post-hoc (chatgpt.com paste) | **Generation-time (41 patterns)** |
-| Voice calibration | None | **Learns from your writing samples** |
-| Output format | Raw text / Google Doc | **LaTeX PDF with verified BibTeX** |
-| Time to first draft | 5-20 min | **30 min - 4 hours** (reviewed) |
+The pipeline scouts literature, proposes hypotheses through six lenses, cross-checks reference metadata, and applies statistical, style, and reviewer gates before building LaTeX, BibTeX, figures, and PDF output.
+
+Metadata checks do not establish that a citation supports a claim. Results depend on the topic, sources, model, and setup; independent evaluation and human review remain necessary.
 
 **Pipeline stats from our SIREN paper** ([view output](examples/siren-paper/)):
 100+ papers surveyed → 6 novelty engines → 50+ hypotheses → 10 adversarial reviewers → 4 revision rounds → **13-page PDF with 20 cited references and 2 embedded figures.** The example predates the code-enforced gates; [its README](examples/siren-paper/README.md#consistency-with-the-current-pipeline) lists what the current gates flag in it.
@@ -221,7 +224,7 @@ Agents without their own `model` use `default_model`. Set `LLM_PROVIDER` in `.en
 
 ## The Novelty Engines (The Moat)
 
-Six engines that think like no human can:
+Six engines prompt different approaches to hypothesis exploration:
 
 1. **The Contrarian** — Inverts every well-established claim in the field. Generates 10 counter-hypotheses.
 2. **The Cross-Pollinator** — Imports solutions from 15 distant fields (astrodynamics, epidemiology, music theory, immunology, 15th-century shipbuilding...).
